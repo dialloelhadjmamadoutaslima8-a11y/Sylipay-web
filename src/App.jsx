@@ -3,6 +3,8 @@ import {
   ArrowDown, ArrowRight, ArrowUpRight, Blocks, Check, Code2,
   Menu, Network, ShieldCheck, X,
 } from 'lucide-react'
+import RequestForm from './RequestForm.jsx'
+import { initAnalytics, track } from './analytics.js'
 import './styles.css'
 
 const navigation = [['Écosystème', 'ecosysteme'], ['Technologies', 'technologies'], ['À propos', 'apropos']]
@@ -78,7 +80,7 @@ function Brand({ footer = false }) {
   </a>
 }
 
-function Header() {
+function Header({ onRequest }) {
   const [menuOpen, setMenuOpen] = useState(false)
   return <>
     <header className="site-header">
@@ -88,7 +90,7 @@ function Header() {
       </button>
       <nav id="site-navigation" className={`navigation${menuOpen ? ' navigation-open' : ''}`} aria-label="Navigation principale">
         {navigation.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
-        <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Parlons de votre projet <ArrowUpRight size={15} /></a>
+        <a className="nav-contact" href="#contact" onClick={event => { event.preventDefault(); setMenuOpen(false); onRequest() }}>Parlons de votre projet <ArrowUpRight size={15} /></a>
       </nav>
     </header>
   </>
@@ -100,7 +102,7 @@ function Hero() {
       <p className="eyebrow"><span /> DES IDÉES LOCALES. DES POSSIBILITÉS SANS FRONTIÈRES.</p>
       <h1>La finance évolue.<br />L’Afrique <em>aussi.</em></h1>
       <p className="hero-description">Nous créons des solutions numériques qui rapprochent les personnes, les entreprises et les nouvelles opportunités.</p>
-      <div className="hero-actions"><a className="button button-primary" href="#ecosysteme">Explorer notre écosystème <ArrowRight size={17} /></a><a className="text-link" href="#apropos">Qui sommes-nous ?</a></div>
+      <div className="hero-actions"><a className="button button-primary" href="#ecosysteme">Explorer notre écosystème <ArrowRight size={17} /></a><a className="text-link" href="#apropos">Qui sommes-nous ?</a></div>
       <div className="hero-caption"><span className="caption-line" /> Pensé à Conakry. Conçu pour les usages d’aujourd’hui.</div>
     </div>
     <div className="hero-art reveal" aria-label="SYLIPAY TECH relie la fintech, les paiements, la blockchain et l’éducation." role="img">
@@ -141,9 +143,9 @@ function Ecosystem() {
         <p className="product-pitch">{product.pitch}</p>
         <p className="product-description">{product.description}</p>
         <ul className="product-details">{product.details.map(detail => <li key={detail}><Check size={15} /><span>{detail}</span></li>)}</ul>
-        <p className="product-audience"><strong>Pour qui ?</strong> {product.audience}</p>
+        <p className="product-audience"><strong>Pour qui ?</strong> {product.audience}</p>
         <div className="product-tags">{product.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-        <a className="product-link" href={product.url} target="_blank" rel="noreferrer"><span>Découvrir {product.name}<small>Visiter {product.domain}</small></span> <ArrowUpRight size={18} /></a>
+        <a className="product-link" data-product={product.name} href={product.url} target="_blank" rel="noreferrer"><span>Découvrir {product.name}<small>Visiter {product.domain}</small></span> <ArrowUpRight size={18} /></a>
       </article>
     })}</div>
     <p className="ecosystem-note">Les fonctionnalités, moyens de paiement et disponibilités dépendent de chaque solution, des partenaires actifs et des marchés couverts.</p>
@@ -176,11 +178,11 @@ function About() {
   </section>
 }
 
-function Contact() {
+function Contact({ onRequest }) {
   return <section className="contact" id="contact"><div className="section-width contact-inner">
-    <div><p className="eyebrow">ET SI ON AVANÇAIT ENSEMBLE ?</p><h2>Une idée en tête ? <br /><em>Parlons-en.</em></h2></div>
+    <div><p className="eyebrow">ET SI ON AVANÇAIT ENSEMBLE ?</p><h2>Une idée en tête ? <br /><em>Parlons-en.</em></h2></div>
     <div className="contact-action"><p>Partenariat, projet ou simple prise de contact : notre équipe à Conakry est à votre écoute.</p>
-      <a className="button button-light" href="tel:+224612166283">Appeler SYLIPAY TECH <ArrowUpRight size={17} /></a>
+      <button className="button button-light" type="button" onClick={onRequest}>Envoyer une demande à SYLIPAY TECH <ArrowUpRight size={17} /></button>
       <a className="contact-phone" href="tel:+224612166283">+224 612 166 283 <ArrowUpRight size={13} /></a>
     </div>
     <span className="contact-orbit contact-orbit-one" /><span className="contact-orbit contact-orbit-two" />
@@ -199,6 +201,9 @@ function Footer() {
 }
 
 export default function App() {
+  const [requestOpen, setRequestOpen] = useState(false)
+  const openRequest = () => { setRequestOpen(true); track('formulaire_ouvert') }
+  useEffect(() => { initAnalytics() }, [])
   useEffect(() => {
     const targets = document.querySelectorAll('.reveal')
     if (!('IntersectionObserver' in window)) {
@@ -217,5 +222,5 @@ export default function App() {
     return () => observer.disconnect()
   }, [])
 
-  return <div className="site-shell"><Header /><main><Hero /><TrustStrip /><Ecosystem /><Technology /><About /><Contact /></main><Footer /></div>
+  return <div className="site-shell"><Header onRequest={openRequest} /><main><Hero /><TrustStrip /><Ecosystem /><Technology /><About /><Contact onRequest={openRequest} /></main><Footer /><RequestForm open={requestOpen} onClose={() => setRequestOpen(false)} /></div>
 }
