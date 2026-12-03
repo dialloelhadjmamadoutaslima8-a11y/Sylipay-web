@@ -1,7 +1,7 @@
 // Mesure d'audience avec Google Analytics 4.
 // Collez ici l'identifiant de mesure (il commence par « G- »).
 // Tant qu'il est vide, rien n'est envoyé.
-export const GA_ID = ''
+export const GA_ID = 'G-4LPQ3CL97P'
 
 export function initAnalytics() {
   if (!GA_ID || typeof window === 'undefined' || window.gtag) return
