@@ -87,7 +87,7 @@ function Hero() {
       <div className="art-grid" /><div className="art-glow" />
       <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
       <span className="orbit-point point-one" /><span className="orbit-point point-two" /><span className="orbit-point point-three" />
-      <div className="hero-core"><span className="core-icon">S</span><strong>SYLIPAY</strong><small>TECHNOLOGIES FOR ALL</small></div>
+      <div className="hero-core" aria-label="SYLIPAY TECH"><span className="core-icon">S</span><strong>SYLIPAY</strong><small>TECH</small></div>
       <div className="ecosystem-node node-change"><span className="node-logo"><img src={`${import.meta.env.BASE_URL}logos/sylichange-logo.png`} alt="" /></span><span><strong>SYLIChange</strong><small>ÉCHANGE · CRYPTO</small></span><i /></div>
       <div className="ecosystem-node node-payments"><span className="node-logo"><img src={`${import.meta.env.BASE_URL}logos/syli-payments-logo.jpg`} alt="" /></span><span><strong>SYLI Payments</strong><small>PAIEMENTS · API</small></span><i /></div>
       <div className="ecosystem-node node-learning"><span className="node-logo node-learning-icon"><GraduationCap size={23} /></span><span><strong>Savoir Plus</strong><small>APPRENTISSAGE</small></span><i /></div>
