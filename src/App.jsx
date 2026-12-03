@@ -81,7 +81,6 @@ function Brand({ footer = false }) {
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   return <>
-    <div className="location-bar"><span className="location-dot" /> CONAKRY, GUINÉE <span className="location-divider" /> LA FINANCE ÉVOLUE. L’AFRIQUE AUSSI.</div>
     <header className="site-header">
       <Brand />
       <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(!menuOpen)}>
