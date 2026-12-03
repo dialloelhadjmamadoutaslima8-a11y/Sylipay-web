@@ -128,7 +128,7 @@ button { color: inherit; }
 .node-change { top: 14%; left: 7%; animation-delay: -.6s; }
 .node-payments { top: 17%; right: 6%; animation-delay: -2.3s; }
 .node-learning { right: 9%; bottom: 15%; animation-delay: -1.4s; }
-.node-learning-icon { color: #a77a00; background: linear-gradient(145deg, #fff9e9, #fff); }
+.node-learning-icon { padding: 2px; background: #fff; }
 .art-location { position: absolute; bottom: 17px; left: 20px; display: flex; align-items: center; gap: 8px; color: #7c8999; font: 8px var(--mono); letter-spacing: .07em; }
 .art-location span { width: 5px; height: 5px; border-radius: 50%; background: #40c89d; box-shadow: 0 0 8px rgba(64, 200, 157, .8); }
 .art-scroll { position: absolute; right: 19px; bottom: 14px; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid rgba(7, 20, 38, .15); border-radius: 50%; background: rgba(255,255,255,.6); transition: background .2s, transform .2s; }

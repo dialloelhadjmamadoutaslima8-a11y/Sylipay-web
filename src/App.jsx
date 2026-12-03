@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Blocks, Check, Code2, GraduationCap,
+  ArrowDown, ArrowRight, ArrowUpRight, Blocks, Check, Code2,
   Menu, Network, ShieldCheck, X,
 } from 'lucide-react'
 import './styles.css'
@@ -39,7 +39,7 @@ const products = [
     details: ['Formations vidéo, ressources et suivi de progression', 'Espace formateur pour créer et publier des cours', 'Parcours de formation et suivi pour les entreprises'],
     audience: 'Apprenants, formateurs et entreprises',
     tags: ['Formations en ligne', 'Formateurs', 'Entreprises'],
-    Icon: GraduationCap,
+    logo: 'logos/savoir-plus-logo.svg',
     url: 'https://www.savoirplus.io/',
     tone: 'gold',
   },
@@ -90,7 +90,7 @@ function Hero() {
       <div className="hero-core" aria-label="SYLIPAY TECH"><span className="core-icon">S</span><strong>SYLIPAY</strong><small>TECH</small></div>
       <div className="ecosystem-node node-change"><span className="node-logo"><img src={`${import.meta.env.BASE_URL}logos/sylichange-logo.png`} alt="" /></span><span><strong>SYLIChange</strong><small>ÉCHANGE · CRYPTO</small></span><i /></div>
       <div className="ecosystem-node node-payments"><span className="node-logo"><img src={`${import.meta.env.BASE_URL}logos/syli-payments-logo.jpg`} alt="" /></span><span><strong>SYLI Payments</strong><small>PAIEMENTS · API</small></span><i /></div>
-      <div className="ecosystem-node node-learning"><span className="node-logo node-learning-icon"><GraduationCap size={23} /></span><span><strong>Savoir Plus</strong><small>APPRENTISSAGE</small></span><i /></div>
+      <div className="ecosystem-node node-learning"><span className="node-logo node-learning-icon"><img src={`${import.meta.env.BASE_URL}logos/savoir-plus-logo.svg`} alt="" /></span><span><strong>Savoir Plus</strong><small>APPRENTISSAGE</small></span><i /></div>
       <div className="art-location"><span /> 09° 32′ N &nbsp; 13° 41′ W</div>
       <a className="art-scroll" href="#ecosysteme" aria-label="Faire défiler vers l’écosystème"><ArrowDown size={15} /></a>
     </div>
