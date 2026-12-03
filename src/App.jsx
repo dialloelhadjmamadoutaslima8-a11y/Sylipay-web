@@ -15,7 +15,7 @@ const products = [
     details: ['Achat, vente et conversion de USDT, BTC, ETH et SOL', 'Mobile Money et autres moyens locaux selon disponibilité', 'Les crypto-actifs ne sont pas conservés par SYLIChange'],
     audience: 'Particuliers dans les marchés couverts',
     tags: ['Crypto-actifs', 'Mobile Money', 'Non-custodial'],
-    logo: 'logos/sylichange-logo.jpg',
+    logo: 'logos/sylichange-logo.png',
     url: 'https://sylichange.com/',
     tone: 'cyan',
   },
@@ -53,8 +53,7 @@ const capabilities = [
 
 function Brand({ footer = false }) {
   return <a className={`brand${footer ? ' brand-footer' : ''}`} href="#accueil" aria-label="SYLIPAY TECH, accueil">
-    <img className="brand-logo" src={`${import.meta.env.BASE_URL}logos/sylipay-tech-logo.jpg`} alt="" />
-    {!footer && <span className="brand-text"><strong><span>SYLI</span>PAY TECH</strong><small><i /> FINTECH · BLOCKCHAIN · DIGITAL</small></span>}
+    <img className="brand-logo" src={`${import.meta.env.BASE_URL}logos/sylipay-tech-logo.png`} alt="SYLIPAY TECH" width="722" height="194" />
   </a>
 }
 
@@ -89,7 +88,7 @@ function Hero() {
       <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
       <span className="orbit-point point-one" /><span className="orbit-point point-two" /><span className="orbit-point point-three" />
       <div className="hero-core"><span className="core-icon">S</span><strong>SYLIPAY</strong><small>TECHNOLOGIES FOR ALL</small></div>
-      <div className="ecosystem-node node-change"><span className="node-logo"><img src={`${import.meta.env.BASE_URL}logos/sylichange-logo.jpg`} alt="" /></span><span><strong>SYLIChange</strong><small>ÉCHANGE · CRYPTO</small></span><i /></div>
+      <div className="ecosystem-node node-change"><span className="node-logo"><img src={`${import.meta.env.BASE_URL}logos/sylichange-logo.png`} alt="" /></span><span><strong>SYLIChange</strong><small>ÉCHANGE · CRYPTO</small></span><i /></div>
       <div className="ecosystem-node node-payments"><span className="node-logo"><img src={`${import.meta.env.BASE_URL}logos/syli-payments-logo.jpg`} alt="" /></span><span><strong>SYLI Payments</strong><small>PAIEMENTS · API</small></span><i /></div>
       <div className="ecosystem-node node-learning"><span className="node-logo node-learning-icon"><GraduationCap size={23} /></span><span><strong>Savoir Plus</strong><small>APPRENTISSAGE</small></span><i /></div>
       <div className="art-location"><span /> 09° 32′ N &nbsp; 13° 41′ W</div>
