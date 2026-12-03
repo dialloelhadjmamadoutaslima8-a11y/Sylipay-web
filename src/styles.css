@@ -387,3 +387,41 @@ button { color: inherit; }
   .footer-main > div:first-child { grid-column: 1 / -1; }
   .footer-bottom { gap: 12px; font-size: 0.875rem; }
 }
+
+/* Formulaire de demande */
+.request-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; overflow-y: auto; background: rgba(4, 14, 28, .62); backdrop-filter: blur(6px); }
+.request-dialog { position: relative; width: min(640px, 100%); margin: auto; padding: 32px; border-radius: 16px; color: var(--ink); background: #fff; box-shadow: 0 30px 80px rgba(4, 14, 28, .35); }
+.request-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; color: var(--ink); background: #eef2f6; cursor: pointer; }
+.request-close:hover { background: #dfe6ee; }
+.request-eyebrow { margin: 0 0 8px; color: #0079a6; font: 700 0.875rem var(--mono); letter-spacing: .1em; }
+.request-dialog h3 { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.request-intro { margin: 10px 0 22px; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.request-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.request-dialog label { display: grid; gap: 6px; color: #14243a; font-size: 0.9375rem; font-weight: 600; }
+.request-dialog input, .request-dialog textarea { width: 100%; padding: 12px 13px; border: 1px solid #cbd5e1; border-radius: 8px; color: var(--ink); background: #fff; font: 400 1rem inherit; font-family: inherit; }
+.request-dialog textarea { resize: vertical; min-height: 120px; }
+.request-dialog input:focus, .request-dialog textarea:focus { outline: 3px solid rgba(0, 174, 218, .25); border-color: #00a7d5; }
+.request-dialog fieldset { margin: 20px 0 0; padding: 0; border: 0; }
+.request-dialog legend { margin-bottom: 9px; padding: 0; color: #14243a; font-size: 0.9375rem; font-weight: 600; }
+.request-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.request-chips button { min-height: 40px; padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 999px; color: #14243a; background: #f6f8fb; font: 600 0.9375rem inherit; font-family: inherit; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.request-chips button:hover { border-color: #00a7d5; }
+.request-chips button.is-on { color: #fff; border-color: var(--ink); background: var(--ink); }
+.request-message { margin-top: 20px; }
+.request-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.request-error { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; color: #8f1d1d; background: #fdeaea; font-size: 0.9375rem; }
+.request-error a { color: inherit; font-weight: 700; text-decoration: underline; }
+.request-submit { width: 100%; margin-top: 22px; cursor: pointer; }
+.request-submit:disabled { opacity: .7; cursor: progress; }
+.request-alt { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 14px; color: #0b7a4b; font-size: 0.9375rem; font-weight: 600; }
+.request-done { padding: 12px 0 4px; text-align: center; }
+.request-done-icon { display: inline-grid; place-items: center; width: 64px; height: 64px; margin-bottom: 16px; border-radius: 50%; color: #fff; background: #14ae83; }
+.request-done p { margin: 12px auto 24px; max-width: 420px; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.contact-action .button-light { border: 0; cursor: pointer; font-family: inherit; text-align: left; }
+@media (max-width: 520px) {
+  .request-overlay { padding: 0; place-items: stretch; }
+  .request-dialog { min-height: 100%; padding: 24px 18px; border-radius: 0; }
+  .request-grid { grid-template-columns: 1fr; }
+}
