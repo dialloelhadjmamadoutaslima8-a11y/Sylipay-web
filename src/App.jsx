@@ -10,9 +10,16 @@ const products = [
   {
     number: '01',
     name: 'SYLIChange',
+    domain: 'sylichange.com',
     category: 'ACCÈS · CONVERSION',
-    description: 'Une passerelle non-custodiale pour acheter, vendre et convertir des crypto-actifs à l’aide de moyens de paiement locaux.',
-    details: ['Achat, vente et conversion de USDT, BTC, ETH et SOL', 'Mobile Money et autres moyens locaux selon disponibilité', 'Les crypto-actifs ne sont pas conservés par SYLIChange'],
+    pitch: 'Le moyen simple de passer du Mobile Money à la crypto, et inversement.',
+    description: 'Achetez, vendez et convertissez vos crypto-actifs avec les moyens de paiement que vous utilisez déjà au quotidien.',
+    details: [
+      'Achat, vente et conversion de USDT, BTC, ETH et SOL',
+      'Paiement par Mobile Money et autres moyens locaux selon disponibilité',
+      'Non-custodial : vos crypto-actifs restent dans votre propre wallet',
+      'Un parcours clair, pensé pour les débutants comme pour les habitués',
+    ],
     audience: 'Particuliers dans les marchés couverts',
     tags: ['Crypto-actifs', 'Mobile Money', 'Non-custodial'],
     logo: 'logos/sylichange-logo.png',
@@ -22,11 +29,18 @@ const products = [
   {
     number: '02',
     name: 'SYLI Payments',
-    category: 'INFRASTRUCTURE · API',
-    description: 'Une infrastructure destinée aux entreprises qui souhaitent intégrer des paiements en crypto à leurs services.',
-    details: ['API REST pour créer et suivre des paiements', 'Checkout et webhooks pour connecter les systèmes marchands', 'Documentation et intégration pour les plateformes'],
-    audience: 'E-commerce, marketplaces, SaaS et développeurs',
-    tags: ['API REST', 'Paiements crypto', 'B2B'],
+    domain: 'sylipayments.com',
+    category: 'PASSERELLE DE PAIEMENT CRYPTO',
+    pitch: 'Encaissez en crypto. Sur votre wallet.',
+    description: 'La passerelle de paiement crypto pour l’e-commerce, le cross-border, le trading, le gaming et les services numériques. Vos clients paient en crypto, vous encaissez sans compte de dépôt.',
+    details: [
+      'Paiements acceptés en BTC, ETH, USDT, USDC, SOL, BNB, XRP et XMR',
+      'Encaissement automatique : le montant net est versé sur le wallet que vous avez déclaré',
+      'API REST : créez un paiement en une seule requête',
+      'Checkout SYLI Payments et webhooks pour suivre chaque paiement',
+    ],
+    audience: 'E-commerce, cross-border, trading, gaming, SaaS et développeurs',
+    tags: ['API REST', '8 cryptos acceptées', 'B2B'],
     logo: 'logos/syli-payments-logo.jpg',
     url: 'https://sylipayments.com/',
     tone: 'blue',
@@ -34,9 +48,16 @@ const products = [
   {
     number: '03',
     name: 'Savoir Plus',
+    domain: 'savoirplus.io',
     category: 'ÉDUCATION · COMPÉTENCES',
-    description: 'Une plateforme de formation en ligne qui réunit apprenants, formateurs et organisations autour de l’apprentissage.',
-    details: ['Formations vidéo, ressources et suivi de progression', 'Espace formateur pour créer et publier des cours', 'Parcours de formation et suivi pour les entreprises'],
+    pitch: 'Apprendre, transmettre et progresser, au même endroit.',
+    description: 'La plateforme de formation en ligne qui réunit apprenants, formateurs et organisations pour développer les compétences d’aujourd’hui et de demain.',
+    details: [
+      'Formations vidéo, ressources et suivi de votre progression',
+      'Apprenez à votre rythme, où que vous soyez',
+      'Espace formateur pour créer, publier et partager vos cours',
+      'Parcours de formation et suivi des équipes pour les entreprises',
+    ],
     audience: 'Apprenants, formateurs et entreprises',
     tags: ['Formations en ligne', 'Formateurs', 'Entreprises'],
     logo: 'logos/savoir-plus-logo.svg',
@@ -107,7 +128,7 @@ function TrustStrip() {
 function Ecosystem() {
   return <section className="ecosystem section-width section-space" id="ecosysteme">
     <div className="section-heading reveal">
-      <div><p className="eyebrow">TROIS SOLUTIONS, UNE MÊME AMBITION</p><h2>Notre écosystème,<br />à votre <em>service.</em></h2></div>
+      <div><p className="eyebrow">TROIS SOLUTIONS, UNE MÊME AMBITION</p><h2>Notre écosystème, <br />à votre <em>service.</em></h2></div>
       <p>Des services complémentaires pour accompagner les évolutions de la finance, du commerce et de l’apprentissage.</p>
     </div>
     <div className="product-grid">{products.map(product => {
@@ -118,11 +139,12 @@ function Ecosystem() {
           <span className="product-number">{product.number}</span>
         </div>
         <p className="product-category">{product.category}</p><h3>{product.name}</h3>
+        <p className="product-pitch">{product.pitch}</p>
         <p className="product-description">{product.description}</p>
         <ul className="product-details">{product.details.map(detail => <li key={detail}><Check size={15} /><span>{detail}</span></li>)}</ul>
         <p className="product-audience"><strong>Pour qui ?</strong> {product.audience}</p>
         <div className="product-tags">{product.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-        <a className="product-link" href={product.url} target="_blank" rel="noreferrer">Découvrir {product.name} <ArrowUpRight size={16} /></a>
+        <a className="product-link" href={product.url} target="_blank" rel="noreferrer"><span>Découvrir {product.name}<small>Visiter {product.domain}</small></span> <ArrowUpRight size={18} /></a>
       </article>
     })}</div>
     <p className="ecosystem-note">Les fonctionnalités, moyens de paiement et disponibilités dépendent de chaque solution, des partenaires actifs et des marchés couverts.</p>
@@ -132,7 +154,7 @@ function Ecosystem() {
 function Technology() {
   return <section className="technology" id="technologies"><div className="section-width technology-inner">
     <div className="section-heading section-heading-light reveal">
-      <div><p className="eyebrow">LE SOCLE TECHNOLOGIQUE</p><h2>La technologie, au plus près<br />des <em>besoins réels.</em></h2></div>
+      <div><p className="eyebrow">LE SOCLE TECHNOLOGIQUE</p><h2>La technologie, au plus près <br />des <em>besoins réels.</em></h2></div>
       <p>Nous faisons dialoguer les outils numériques pour imaginer des services utiles, accessibles et ancrés dans leur environnement.</p>
     </div>
     <div className="capability-grid">{capabilities.map(({ number, Icon, title, text }) => <article className="capability reveal" key={number}>
@@ -146,7 +168,7 @@ function About() {
   return <section className="about section-width section-space" id="apropos">
     <div className="about-stamp reveal"><span>SYLIPAY</span><strong>GN</strong><small>CONAKRY · GUINÉE</small></div>
     <div className="about-copy reveal">
-      <p className="eyebrow">QUI NOUS SOMMES</p><h2>Une ambition née ici,<br />tournée vers <em>demain.</em></h2>
+      <p className="eyebrow">QUI NOUS SOMMES</p><h2>Une ambition née ici, <br />tournée vers <em>demain.</em></h2>
       <p className="about-description">Basée à Conakry, SYLIPAY TECH développe et accompagne des solutions dans la fintech, les paiements numériques, la blockchain et l’éducation.</p>
       <p className="about-description">Notre conviction : la technologie prend tout son sens lorsqu’elle ouvre des possibilités et s’adapte aux réalités de celles et ceux qui l’utilisent.</p>
       <a className="text-link about-link" href="#contact">Construisons la suite ensemble <ArrowRight size={16} /></a>
@@ -157,7 +179,7 @@ function About() {
 
 function Contact() {
   return <section className="contact" id="contact"><div className="section-width contact-inner">
-    <div><p className="eyebrow">ET SI ON AVANÇAIT ENSEMBLE ?</p><h2>Une idée en tête ?<br /><em>Parlons-en.</em></h2></div>
+    <div><p className="eyebrow">ET SI ON AVANÇAIT ENSEMBLE ?</p><h2>Une idée en tête ? <br /><em>Parlons-en.</em></h2></div>
     <div className="contact-action"><p>Partenariat, projet ou simple prise de contact : notre équipe à Conakry est à votre écoute.</p>
       <a className="button button-light" href="tel:+224612166283">Appeler SYLIPAY TECH <ArrowUpRight size={17} /></a>
       <a className="contact-phone" href="tel:+224612166283">+224 612 166 283 <ArrowUpRight size={13} /></a>
