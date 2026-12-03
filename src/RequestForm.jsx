@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, Loader2, Send, X } from 'lucide-react'
 
-// Adresse qui reçoit les demandes. Tant qu'elle est vide, le formulaire
-// propose d'envoyer la demande par WhatsApp à la place.
-export const CONTACT_EMAIL = ''
+// Adresses qui reçoivent les demandes : la première en destinataire principal,
+// les suivantes en copie. Si la liste est vide, la demande part par WhatsApp.
+export const CONTACT_EMAILS = ['contact@sylipay.app', 'eltaslima@sylichange.com']
+const [CONTACT_EMAIL, ...CC_EMAILS] = CONTACT_EMAILS
 const WHATSAPP_NUMBER = '224612166283'
 
 const REQUEST_TYPES = ['Partenariat', 'Intégration API', 'Utiliser un produit', 'Autre demande']
@@ -70,6 +71,7 @@ export default function RequestForm({ open, onClose }) {
           _subject: `Nouvelle demande SYLIPAY TECH — ${form.type} — ${form.name}`,
           _template: 'table',
           _captcha: 'false',
+          ...(CC_EMAILS.length && { _cc: CC_EMAILS.join(',') }),
           _replyto: form.email,
           Nom: form.name,
           Entreprise: form.company || '—',
