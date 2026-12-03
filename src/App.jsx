@@ -4,6 +4,7 @@ import {
   Menu, Network, ShieldCheck, X,
 } from 'lucide-react'
 import RequestForm from './RequestForm.jsx'
+import { initAnalytics, track } from './analytics.js'
 import './styles.css'
 
 const navigation = [['Écosystème', 'ecosysteme'], ['Technologies', 'technologies'], ['À propos', 'apropos']]
@@ -144,7 +145,7 @@ function Ecosystem() {
         <ul className="product-details">{product.details.map(detail => <li key={detail}><Check size={15} /><span>{detail}</span></li>)}</ul>
         <p className="product-audience"><strong>Pour qui ?</strong> {product.audience}</p>
         <div className="product-tags">{product.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-        <a className="product-link" href={product.url} target="_blank" rel="noreferrer"><span>Découvrir {product.name}<small>Visiter {product.domain}</small></span> <ArrowUpRight size={18} /></a>
+        <a className="product-link" data-product={product.name} href={product.url} target="_blank" rel="noreferrer"><span>Découvrir {product.name}<small>Visiter {product.domain}</small></span> <ArrowUpRight size={18} /></a>
       </article>
     })}</div>
     <p className="ecosystem-note">Les fonctionnalités, moyens de paiement et disponibilités dépendent de chaque solution, des partenaires actifs et des marchés couverts.</p>
@@ -201,7 +202,8 @@ function Footer() {
 
 export default function App() {
   const [requestOpen, setRequestOpen] = useState(false)
-  const openRequest = () => setRequestOpen(true)
+  const openRequest = () => { setRequestOpen(true); track('formulaire_ouvert') }
+  useEffect(() => { initAnalytics() }, [])
   useEffect(() => {
     const targets = document.querySelectorAll('.reveal')
     if (!('IntersectionObserver' in window)) {

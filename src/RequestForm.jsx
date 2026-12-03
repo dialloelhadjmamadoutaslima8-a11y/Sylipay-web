@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, Loader2, Send, X } from 'lucide-react'
+import { track } from './analytics.js'
 
 // Adresses qui reçoivent les demandes : la première en destinataire principal,
 // les suivantes en copie. Si la liste est vide, la demande part par WhatsApp.
@@ -84,8 +85,10 @@ export default function RequestForm({ open, onClose }) {
       })
       const result = await response.json().catch(() => ({}))
       if (!response.ok || String(result.success) === 'false') throw new Error(result.message || 'Envoi refusé')
+      track('demande_envoyee', { type_demande: form.type, produits: form.products.join(', ') })
       setStatus('sent')
     } catch {
+      track('demande_echec', { type_demande: form.type })
       setStatus('error')
     }
   }
