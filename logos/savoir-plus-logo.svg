@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Savoir Plus">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#e9a21a" stroke-width="8">
+      <path d="M100 8v16M50 22l9 13M150 22l-9 13M16 64l15 7M184 64l-15 7"/>
+    </g>
+    <path d="M77 140c-2-18-28-28-28-56a51 51 0 0 1 102 0c0 28-26 38-28 56" stroke="#1d6fb8" stroke-width="8"/>
+    <g stroke="#1d6fb8" stroke-width="5">
+      <path d="M100 118L80 100V74M100 118V74M100 118l24-10V92"/>
+    </g>
+    <g stroke-width="7">
+      <path d="M72 147h56" stroke="#0f3f73"/>
+      <path d="M76 158h48" stroke="#2c8fd6"/>
+      <path d="M80 169h40" stroke="#1d6fb8"/>
+      <path d="M88 180h24" stroke="#2c8fd6"/>
+    </g>
+  </g>
+  <g stroke="#0d2f55" stroke-width="3">
+    <circle cx="80" cy="66" r="8" fill="#f0a91f"/>
+    <circle cx="100" cy="66" r="8" fill="#27b4ea"/>
+    <circle cx="124" cy="84" r="8" fill="#f0a91f"/>
+    <circle cx="100" cy="118" r="8" fill="#27b4ea"/>
+  </g>
+</svg>
