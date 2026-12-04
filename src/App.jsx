@@ -4,10 +4,25 @@ import {
   Menu, Network, ShieldCheck, X,
 } from 'lucide-react'
 import RequestForm from './RequestForm.jsx'
-import { initAnalytics, track } from './analytics.js'
+import CookieConsent from './CookieConsent.jsx'
+import { ContactPage, PrivacyPage, TermsPage } from './pages.jsx'
+import { initAnalytics, track, trackPage } from './analytics.js'
+import { LOCATIONS, PHONES, PUBLIC_EMAIL } from './site.js'
 import './styles.css'
 
-const navigation = [['Écosystème', 'ecosysteme'], ['Technologies', 'technologies'], ['À propos', 'apropos']]
+const navigation = [['Écosystème', 'ecosysteme'], ['Technologies', 'technologies'], ['À propos', 'apropos'], ['Contact', '/contact']]
+const PAGES = {
+  contact: { title: 'Contact', Page: ContactPage },
+  conditions: { title: 'Conditions d’utilisation', Page: TermsPage },
+  confidentialite: { title: 'Politique de confidentialité', Page: PrivacyPage },
+}
+const SITE_TITLE = 'SYLIPAY TECH — La finance évolue. L’Afrique aussi.'
+
+// Les pages secondaires vivent derrière « #/nom » ; les autres ancres restent sur l’accueil.
+function readRoute() {
+  const hash = window.location.hash
+  return hash.startsWith('#/') && PAGES[hash.slice(2)] ? hash.slice(2) : 'home'
+}
 const products = [
   {
     number: '01',
@@ -165,7 +180,6 @@ function Technology() {
   </div></section>
 }
 
-const PUBLIC_EMAIL = 'contact@sylichange.com'
 
 function About() {
   return <section className="about section-width section-space" id="apropos">
@@ -174,7 +188,7 @@ function About() {
       <p className="eyebrow">QUI NOUS SOMMES</p><h2>Une ambition née ici, <br />tournée vers <em>demain.</em></h2>
       <p className="about-description">Basée à Conakry, SYLIPAY TECH développe et accompagne des solutions dans la fintech, les paiements numériques, la blockchain et l’éducation.</p>
       <p className="about-description">Notre conviction : la technologie prend tout son sens lorsqu’elle ouvre des possibilités et s’adapte aux réalités de celles et ceux qui l’utilisent.</p>
-      <a className="text-link about-link" href="#contact">Construisons la suite ensemble <ArrowRight size={16} /></a>
+      <a className="text-link about-link" href="#/contact">Construisons la suite ensemble <ArrowRight size={16} /></a>
       <a className="about-email" href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a>
     </div>
     <div className="about-aside reveal"><span className="aside-number">01 — 03</span><blockquote>« Créer des services numériques accessibles et adaptés aux usages africains. »</blockquote><span className="aside-rule" /><span className="aside-caption">NOTRE CONVICTION</span></div>
@@ -184,10 +198,9 @@ function About() {
 function Contact({ onRequest }) {
   return <section className="contact" id="contact"><div className="section-width contact-inner">
     <div><p className="eyebrow">ET SI ON AVANÇAIT ENSEMBLE ?</p><h2>Une idée en tête ? <br /><em>Parlons-en.</em></h2></div>
-    <div className="contact-action"><p>Partenariat, projet ou simple prise de contact : notre équipe à Conakry est à votre écoute.</p>
+    <div className="contact-action"><p>Partenariat, projet ou simple prise de contact&nbsp;: nos équipes au Sénégal et en Guinée sont à votre écoute.</p>
       <button className="button button-light" type="button" onClick={onRequest}>Envoyer une demande à SYLIPAY TECH <ArrowUpRight size={17} /></button>
-      <a className="contact-phone" href="tel:+224612434241">+224 612 434 241 <ArrowUpRight size={13} /></a>
-      <a className="contact-phone contact-phone-second" href="tel:+224628111253">+224 628 111 253 <ArrowUpRight size={13} /></a>
+      {PHONES.map((phone, index) => <a key={phone.tel} className={`contact-phone${index ? ' contact-phone-second' : ''}`} href={`tel:${phone.tel}`}>{phone.display} <ArrowUpRight size={13} /></a>)}
       <a className="contact-phone contact-email" href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL} <ArrowUpRight size={13} /></a>
     </div>
     <span className="contact-orbit contact-orbit-one" /><span className="contact-orbit contact-orbit-two" />
@@ -198,17 +211,35 @@ function Footer() {
   return <footer className="footer">
     <div className="section-width footer-main">
       <div><Brand footer /><p>La finance évolue.<br />L’Afrique aussi.</p></div>
-      <div className="footer-address"><span>RETROUVEZ-NOUS</span><strong>Conakry, République de Guinée</strong><a href="tel:+224612434241">+224 612 434 241</a><a href="tel:+224628111253">+224 628 111 253</a><a href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a></div>
+      <div className="footer-address"><span>RETROUVEZ-NOUS</span>{LOCATIONS.map(place => <strong key={place}>{place}</strong>)}{PHONES.map(phone => <a key={phone.tel} href={`tel:${phone.tel}`}>{phone.display}</a>)}<a href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a></div>
       <div className="footer-links"><span>NOTRE ÉCOSYSTÈME</span>{products.map(product => <a key={product.name} href={product.url} target="_blank" rel="noreferrer">{product.name} <ArrowUpRight size={12} /></a>)}</div>
+      <div className="footer-links"><span>INFORMATIONS</span><a href="#/contact">Contact</a><a href="#/conditions">Conditions d’utilisation</a><a href="#/confidentialite">Confidentialité</a><button className="footer-cookie-button" type="button" onClick={() => window.dispatchEvent(new Event('cookies:open'))}>Gérer les cookies</button></div>
     </div>
-    <div className="section-width footer-bottom"><span>© {new Date().getFullYear()} SYLIPAY TECH. Tous droits réservés.</span><a href="#accueil">Retour en haut ↑</a></div>
+    <div className="section-width footer-bottom"><span>© {new Date().getFullYear()} SYLIPAY TECH. Tous droits réservés.</span><a href="#accueil" onClick={event => { event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>Retour en haut ↑</a></div>
   </footer>
 }
 
 export default function App() {
   const [requestOpen, setRequestOpen] = useState(false)
+  const [route, setRoute] = useState(readRoute)
   const openRequest = () => { setRequestOpen(true); track('formulaire_ouvert') }
   useEffect(() => { initAnalytics() }, [])
+  useEffect(() => {
+    const onHash = () => setRoute(readRoute())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  useEffect(() => {
+    // Page secondaire : on remonte en haut. Accueil : on rejoint la section visée.
+    const page = PAGES[route]
+    document.title = page ? `${page.title} — SYLIPAY TECH` : SITE_TITLE
+    if (page) window.scrollTo(0, 0)
+    else {
+      const target = window.location.hash.length > 1 && document.getElementById(window.location.hash.slice(1))
+      if (target) target.scrollIntoView()
+    }
+    trackPage(page ? `/${route}` : '/', document.title)
+  }, [route])
   useEffect(() => {
     const targets = document.querySelectorAll('.reveal')
     if (!('IntersectionObserver' in window)) {
@@ -225,7 +256,14 @@ export default function App() {
     }, { threshold: 0.12 })
     targets.forEach(target => observer.observe(target))
     return () => observer.disconnect()
-  }, [])
+  }, [route])
 
-  return <div className="site-shell"><Header onRequest={openRequest} /><main><Hero /><TrustStrip /><Ecosystem /><Technology /><About /><Contact onRequest={openRequest} /></main><Footer /><RequestForm open={requestOpen} onClose={() => setRequestOpen(false)} /></div>
+  const Page = PAGES[route]?.Page
+  return <div className="site-shell">
+    <Header onRequest={openRequest} />
+    <main>{Page ? <Page /> : <><Hero /><TrustStrip /><Ecosystem /><Technology /><About /><Contact onRequest={openRequest} /></>}</main>
+    <Footer />
+    <RequestForm open={requestOpen} onClose={() => setRequestOpen(false)} />
+    <CookieConsent />
+  </div>
 }

@@ -27,22 +27,22 @@ function summary(form) {
   ].filter(line => line !== false && line !== '').join('\n')
 }
 
-export default function RequestForm({ open, onClose }) {
+export default function RequestForm({ open, onClose, inline = false }) {
   const [form, setForm] = useState(emptyForm)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [error, setError] = useState('')
   const firstField = useRef(null)
 
   useEffect(() => {
-    if (!open) return undefined
+    if (inline || !open) return undefined
     const onKey = event => { if (event.key === 'Escape') onClose() }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
     firstField.current?.focus()
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
-  }, [open, onClose])
+  }, [open, onClose, inline])
 
-  if (!open) return null
+  if (!inline && !open) return null
 
   const set = key => event => setForm({ ...form, [key]: event.target.value })
   const allSelected = PRODUCTS.every(product => form.products.includes(product))
@@ -95,20 +95,19 @@ export default function RequestForm({ open, onClose }) {
 
   function close() {
     if (status === 'sent') { setForm(emptyForm); setStatus('idle') }
-    onClose()
+    onClose?.()
   }
 
-  return <div className="request-overlay" onMouseDown={event => { if (event.target === event.currentTarget) close() }}>
-    <div className="request-dialog" role="dialog" aria-modal="true" aria-labelledby="request-title">
-      <button className="request-close" type="button" onClick={close} aria-label="Fermer"><X size={22} /></button>
+  const content = <>
+      {!inline && <button className="request-close" type="button" onClick={close} aria-label="Fermer"><X size={22} /></button>}
 
       {status === 'sent' ? <div className="request-done">
         <span className="request-done-icon"><Check size={30} /></span>
         <h3 id="request-title">Merci, votre demande est envoyée.</h3>
         <p>L’équipe SYLIPAY TECH l’a bien reçue et vous répondra rapidement à l’adresse {form.email || 'indiquée'}.</p>
-        <button className="button button-primary" type="button" onClick={close}>Fermer</button>
+        <button className="button button-primary" type="button" onClick={close}>{inline ? 'Envoyer une autre demande' : 'Fermer'}</button>
       </div> : <form onSubmit={submit} noValidate={false}>
-        <p className="request-eyebrow">SYLIPAY TECH</p>
+        {!inline && <p className="request-eyebrow">SYLIPAY TECH</p>}
         <h3 id="request-title">Envoyer une demande</h3>
         <p className="request-intro">Partenariat, intégration API ou question sur l’un de nos produits : décrivez votre besoin, nous vous répondons rapidement.</p>
 
@@ -138,11 +137,18 @@ export default function RequestForm({ open, onClose }) {
         {error && <p className="request-error" role="alert">{error}</p>}
         {status === 'error' && <p className="request-error" role="alert">L’envoi n’a pas abouti. Réessayez, ou <a href={whatsappUrl} target="_blank" rel="noreferrer">envoyez-la par WhatsApp</a>.</p>}
 
+        <p className="request-legal">Vos informations servent uniquement à traiter votre demande et à vous répondre. <a href="#/confidentialite" onClick={() => onClose?.()}>Politique de confidentialité</a></p>
+
         <button className="button button-primary request-submit" type="submit" disabled={status === 'sending'}>
           {status === 'sending' ? <><Loader2 size={18} className="spin" /> Envoi en cours…</> : <>Envoyer la demande <Send size={17} /></>}
         </button>
         <a className="request-alt" href={whatsappUrl} target="_blank" rel="noreferrer">Préférez WhatsApp ? Écrivez-nous directement <ArrowUpRight size={15} /></a>
       </form>}
-    </div>
+  </>
+
+  if (inline) return <div className="request-dialog request-inline">{content}</div>
+
+  return <div className="request-overlay" onMouseDown={event => { if (event.target === event.currentTarget) close() }}>
+    <div className="request-dialog" role="dialog" aria-modal="true" aria-labelledby="request-title">{content}</div>
   </div>
 }
