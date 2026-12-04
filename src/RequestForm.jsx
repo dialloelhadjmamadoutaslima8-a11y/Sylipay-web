@@ -6,7 +6,7 @@ import { track } from './analytics.js'
 // les suivantes en copie. Si la liste est vide, la demande part par WhatsApp.
 export const CONTACT_EMAILS = ['contact@sylipay.app', 'eltaslima@sylichange.com']
 const [CONTACT_EMAIL, ...CC_EMAILS] = CONTACT_EMAILS
-const WHATSAPP_NUMBER = '224612166283'
+const WHATSAPP_NUMBER = '224612434241'
 
 const REQUEST_TYPES = ['Partenariat', 'Intégration API', 'Utiliser un produit', 'Autre demande']
 const PRODUCTS = ['SYLIChange', 'SYLI Payments', 'Savoir Plus']

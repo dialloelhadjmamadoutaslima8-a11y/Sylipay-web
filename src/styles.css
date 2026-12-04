@@ -425,3 +425,9 @@ button { color: inherit; }
   .request-dialog { min-height: 100%; padding: 24px 18px; border-radius: 0; }
   .request-grid { grid-template-columns: 1fr; }
 }
+
+/* E-mail et second numéro */
+.about-email { display: block; width: fit-content; margin-top: 12px; color: #009fc8; font: 500 0.95rem var(--mono); overflow-wrap: anywhere; transition: color .2s; }
+.about-email:hover { color: var(--ink); }
+.contact-email, .contact-phone-second { margin-top: 8px; overflow-wrap: anywhere; }
+.footer-address a { overflow-wrap: anywhere; }

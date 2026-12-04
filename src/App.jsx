@@ -165,6 +165,8 @@ function Technology() {
   </div></section>
 }
 
+const PUBLIC_EMAIL = 'contact@sylichange.com'
+
 function About() {
   return <section className="about section-width section-space" id="apropos">
     <div className="about-stamp reveal"><span>SYLIPAY</span><strong>GN</strong><small>CONAKRY · GUINÉE</small></div>
@@ -173,6 +175,7 @@ function About() {
       <p className="about-description">Basée à Conakry, SYLIPAY TECH développe et accompagne des solutions dans la fintech, les paiements numériques, la blockchain et l’éducation.</p>
       <p className="about-description">Notre conviction : la technologie prend tout son sens lorsqu’elle ouvre des possibilités et s’adapte aux réalités de celles et ceux qui l’utilisent.</p>
       <a className="text-link about-link" href="#contact">Construisons la suite ensemble <ArrowRight size={16} /></a>
+      <a className="about-email" href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a>
     </div>
     <div className="about-aside reveal"><span className="aside-number">01 — 03</span><blockquote>« Créer des services numériques accessibles et adaptés aux usages africains. »</blockquote><span className="aside-rule" /><span className="aside-caption">NOTRE CONVICTION</span></div>
   </section>
@@ -183,7 +186,9 @@ function Contact({ onRequest }) {
     <div><p className="eyebrow">ET SI ON AVANÇAIT ENSEMBLE ?</p><h2>Une idée en tête ? <br /><em>Parlons-en.</em></h2></div>
     <div className="contact-action"><p>Partenariat, projet ou simple prise de contact : notre équipe à Conakry est à votre écoute.</p>
       <button className="button button-light" type="button" onClick={onRequest}>Envoyer une demande à SYLIPAY TECH <ArrowUpRight size={17} /></button>
-      <a className="contact-phone" href="tel:+224612166283">+224 612 166 283 <ArrowUpRight size={13} /></a>
+      <a className="contact-phone" href="tel:+224612434241">+224 612 434 241 <ArrowUpRight size={13} /></a>
+      <a className="contact-phone contact-phone-second" href="tel:+224628111253">+224 628 111 253 <ArrowUpRight size={13} /></a>
+      <a className="contact-phone contact-email" href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL} <ArrowUpRight size={13} /></a>
     </div>
     <span className="contact-orbit contact-orbit-one" /><span className="contact-orbit contact-orbit-two" />
   </div></section>
@@ -193,7 +198,7 @@ function Footer() {
   return <footer className="footer">
     <div className="section-width footer-main">
       <div><Brand footer /><p>La finance évolue.<br />L’Afrique aussi.</p></div>
-      <div className="footer-address"><span>RETROUVEZ-NOUS</span><strong>Conakry, République de Guinée</strong><a href="tel:+224612166283">+224 612 166 283</a></div>
+      <div className="footer-address"><span>RETROUVEZ-NOUS</span><strong>Conakry, République de Guinée</strong><a href="tel:+224612434241">+224 612 434 241</a><a href="tel:+224628111253">+224 628 111 253</a><a href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a></div>
       <div className="footer-links"><span>NOTRE ÉCOSYSTÈME</span>{products.map(product => <a key={product.name} href={product.url} target="_blank" rel="noreferrer">{product.name} <ArrowUpRight size={12} /></a>)}</div>
     </div>
     <div className="section-width footer-bottom"><span>© {new Date().getFullYear()} SYLIPAY TECH. Tous droits réservés.</span><a href="#accueil">Retour en haut ↑</a></div>
